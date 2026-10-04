@@ -1,0 +1,14 @@
+# Normalize line endings so the repo is stable across Windows/macOS/Linux.
+* text=auto
+
+# Keep these explicit (avoid accidental CRLF in source/config files).
+*.py text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+
+# Binary / assets
+*.png binary
+*.jpg binary
+*.zip binary
