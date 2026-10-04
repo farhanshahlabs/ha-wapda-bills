@@ -1,0 +1,90 @@
+what_to_build
+
+
+I want a home assistant integration that will fetch electricity bills automatically every month for the user in Pakistan
+during setup it askes to select Distrubution company (GEPCO, IESCO, LESCO, ...) and ask to select one of these 2 "Reference No" /  "Consumer No"  and a number during the setup 
+
+Examples:
+Reference No = 02124442124805R/02124442124805
+Reference No = 06124740180311R/06124740180311
+Consumer No = 1121004563
+
+then it try to fetch the latest bill and displays the bill data
+Bill Due Amount, 
+Due date, 
+Amount after due date, 
+total units consumed.
+
+if its net metering or net billing connection, it should show 6 units readings: Total units imported, total units exported, Units exported in Off Peak houes, Units exported in peak hours, Units imported in Off Peak houes, Units imported in peak hours
+net metering and net billing connections should also show when their contract is going to expire
+total sanctioned load and what was the actual import MDI during last billing cycle
+total export DG capacity what was the actual export MDI during last billing cycle
+how many units are in credit (peak hour units and off peak units)
+Person name on the connection
+
+
+
+if connection is 3 phase then 3 units reading,  Total units imported, Units imported in Off Peak houes, Units imported in peak hours
+
+Domestic 1 phase connection have only 1 reading, total units imported.
+
+
+
+In 2026 the layout and format of the bill was changed so we are only focusing on the new format of the electricity bill
+
+new format of bills now have few QR codes and one of the QR code
+contains details about how cost of electricity was calcualted
+
+
+Bill website is geo locked to Pakistan only, Home Assistant should be running in Pakistan for this integration to work.
+
+
+see .py files in this folder to get an understanding how we can fetch bills C:\scheduled
+
+to see sample bills that were download see this folder D:\projects\pk_scheduled_jobs\bills_html  (remember to only check files from last few months becasue we dont want to process old format of bills)
+
+
+
+
+
+ Main NEPRA Electricity Tariff Categories
+• 
+🏠 Residential (A-1)
+
+	• Lifeline / Protected: Low-usage consumers getting subsidized, lower per-unit rates with minimal or zero fixed charges.
+	• Un-Protected: Higher-tier domestic users billed on progressive consumption slabs and monthly fixed charges.
+	• Time-of-Use (ToU): Optional peak and off-peak hourly metering for homes with higher sanctioned loads.
+• 
+🛒 Commercial (A-2)
+
+	• General Sales & Offices: Shops, markets, and offices billed at standard commercial variable rates plus capacity/fixed charges per kilowatt.
+• 
+🏭 Industrial Supply (B-1, B-2, B-3, B-4)
+
+	• B-1: Up to 25 kW (Low/Medium Voltage).
+	• B-2: 25 kW to 500 kW (11 kV distribution).
+	• B-3 & B-4: Exceeding 500 kW up to high-tension 66 kV+ networks.
+• 
+🌾 Agricultural Supply (D-1, D-2)
+
+	• Tube Wells: Specialized heavily subsidized linear or ToU tariffs designated strictly for irrigation and agricultural pumps.
+• 
+💡 General Services & Public Lighting (A-3 & G)
+
+	• Temporary / Seasonal (E & F): Short-term construction or seasonal operations.
+	• Streetlights (G): Municipal and government-operated public lighting arrays.
+	
+	
+	
+
+Example Tariffs:
+
+A-1B(03)T = 3 phase net metering connection with 5 kw sanctioned load for domestic connection
+A-1B(03)T = 3 phase net metering connection with 15 kw sanctioned load for domestic connection
+A-1(01) = 1 phase, 1 kw sanctioned load domestic connection
+A-1A(01) = 1 phase, 2 kw sanctioned load domestic connection
+A-1A(01) = 1 phase, 3 kw sanctioned load domestic connection
+A-3A(66) = 1 phase, 1 kw sanctioned load government building connection
+A-3A(66) = 1 phase, 3 kw sanctioned load government building connection
+A-2A(04) = 1 phase, 2 kw sanctioned load 
+A-3A(66) = 1 phase, 2 kw sanctioned load private school building connection
